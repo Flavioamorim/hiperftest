@@ -1,0 +1,7 @@
+.env
+/vendor/
+/runtime/container/
+/runtime/hyperf.pid
+/storage/logs/*.log
+*.cache
+.DS_Store

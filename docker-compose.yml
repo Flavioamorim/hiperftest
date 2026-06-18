@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hyperf-app
+    restart: unless-stopped
+    ports:
+      - "9501:9501"
+    volumes:
+      - .:/var/www
+    environment:
+      - APP_ENV=dev
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=hyperf_db
+      - DB_USERNAME=hyperf
+      - DB_PASSWORD=secret
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - hyperf-network
+
+  mysql:
+    image: mysql:8.0
+    container_name: hyperf-mysql
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: hyperf_db
+      MYSQL_USER: hyperf
+      MYSQL_PASSWORD: secret
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - hyperf-network
+
+networks:
+  hyperf-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local
