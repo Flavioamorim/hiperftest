@@ -6,16 +6,10 @@ namespace App\Controller;
 
 use App\Service\UsersService;
 use Hyperf\Di\Annotation\Inject;
-use Hyperf\HttpServer\Annotation\Controller;
-use Hyperf\HttpServer\Annotation\DeleteMapping;
-use Hyperf\HttpServer\Annotation\GetMapping;
-use Hyperf\HttpServer\Annotation\PostMapping;
-use Hyperf\HttpServer\Annotation\PutMapping;
 use Hyperf\HttpServer\Contract\RequestInterface;
 use Hyperf\HttpServer\Contract\ResponseInterface;
 use Psr\Http\Message\ResponseInterface as PsrResponseInterface;
 
-#[Controller(prefix: '/users')]
 class UsersController
 {
     #[Inject]
@@ -28,7 +22,6 @@ class UsersController
      * GET /users
      * Lista todos os usuários com paginação.
      */
-    #[GetMapping(path: '')]
     public function index(RequestInterface $request): PsrResponseInterface
     {
         $perPage = (int) $request->query('per_page', '15');
@@ -44,7 +37,6 @@ class UsersController
      * GET /users/{id}
      * Busca um usuário específico por ID.
      */
-    #[GetMapping(path: '/{id:\d+}')]
     public function show(int $id): PsrResponseInterface
     {
         try {
@@ -72,7 +64,6 @@ class UsersController
      *   "active":   true             // opcional, padrão: true
      * }
      */
-    #[PostMapping(path: '')]
     public function store(RequestInterface $request): PsrResponseInterface
     {
         $data = $request->getParsedBody();
@@ -99,7 +90,7 @@ class UsersController
      * PUT /users/{id}
      * Atualiza um usuário existente.
      *
-     * Body JSON (todos os campos são opcionais no update):
+     * Body JSON (todos opcionais no update):
      * {
      *   "name":     "João Atualizado",
      *   "email":    "novo@example.com",
@@ -108,7 +99,6 @@ class UsersController
      *   "active":   false
      * }
      */
-    #[PutMapping(path: '/{id:\d+}')]
     public function update(int $id, RequestInterface $request): PsrResponseInterface
     {
         $data = $request->getParsedBody();
@@ -137,7 +127,6 @@ class UsersController
      * DELETE /users/{id}
      * Remove um usuário pelo ID.
      */
-    #[DeleteMapping(path: '/{id:\d+}')]
     public function destroy(int $id): PsrResponseInterface
     {
         try {

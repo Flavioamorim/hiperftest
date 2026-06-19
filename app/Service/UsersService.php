@@ -116,7 +116,7 @@ class UsersService
     private function validateEmailUnique(string $email, ?int $excludeId = null): void
     {
         if ($this->userRepository->emailExists($email, $excludeId)) {
-            throw new \RuntimeException("O e-mail '{$email}' já está em uso.", 422);
+            throw new \RuntimeException("O e-mail '{$email}' já está em uso...", 422);
         }
     }
 }

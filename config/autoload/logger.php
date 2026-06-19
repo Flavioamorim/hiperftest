@@ -8,17 +8,17 @@ use Monolog\Formatter\LineFormatter;
 return [
     'default' => [
         'handler' => [
-            'class' => StreamHandler::class,
+            'class'       => StreamHandler::class,
             'constructor' => [
                 'stream' => BASE_PATH . '/storage/logs/hyperf.log',
-                'level' => Monolog\Logger::DEBUG,
+                'level'  => Monolog\Logger::DEBUG,
             ],
         ],
         'formatter' => [
-            'class' => LineFormatter::class,
+            'class'       => LineFormatter::class,
             'constructor' => [
-                'format' => null,
-                'dateFormat' => 'Y-m-d H:i:s',
+                'format'               => null,
+                'dateFormat'           => 'Y-m-d H:i:s',
                 'allowInlineLineBreaks' => true,
             ],
         ],

@@ -10,7 +10,7 @@ ENV TIMEZONE=${timezone} \
 
 RUN set -ex \
     && apk update \
-    && apk add --no-cache tzdata \
+    && apk add --no-cache tzdata dos2unix \
     && ln -sf /usr/share/zoneinfo/${TIMEZONE} /etc/localtime \
     && echo "${TIMEZONE}" > /etc/timezone \
     && rm -rf /var/cache/apk/*
@@ -19,8 +19,10 @@ WORKDIR /var/www
 
 COPY . .
 
-RUN chmod +x /var/www/docker/entrypoint.sh
+# Converte CRLF -> LF (necessário no Windows) e garante permissão de execução
+RUN dos2unix /var/www/docker/entrypoint.sh && chmod +x /var/www/docker/entrypoint.sh
 
 EXPOSE 9501
 
-ENTRYPOINT ["/var/www/docker/entrypoint.sh"]
+# Usa "sh" explicitamente para evitar problema de permissão com volume montado no Windows
+ENTRYPOINT ["sh", "/var/www/docker/entrypoint.sh"]
